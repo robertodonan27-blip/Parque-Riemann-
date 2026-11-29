@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planos Parque Riemann</title>
+<meta name="description" content="Planos del Parque Riemann · Arquitectos integrales · MAT2001 PBL 3 Ciudad">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Juego de planos encuadernado: rótulo azul de lámina, regla amarilla, fichas por lámina en rejilla. */
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --ink: #1a2233;
+  --muted: #55627a;
+  --line: #d3dae4;
+  --navy: #0c3b8c;
+  --rule: #f2b705;
+  --chip: #e6edf8;
+  --font: "Carlito", "Calibri", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1622; --panel: #172133; --ink: #e6ebf3; --muted: #9aa8bf; --line: #2a3850;
+    --navy: #8fb2ee; --rule: #f2b705; --chip: #1f2d45; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1622; --panel: #172133; --ink: #e6ebf3; --muted: #9aa8bf; --line: #2a3850;
+  --navy: #8fb2ee; --rule: #f2b705; --chip: #1f2d45; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 40px; display: grid; gap: 26px; }
+header { display: grid; gap: 10px; border-bottom: 3px solid var(--rule); padding-bottom: 18px; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
+h1 { margin: 0; font-size: clamp(30px, 5vw, 44px); line-height: 1.05; color: var(--navy); text-wrap: balance; }
+.sub { margin: 0; color: var(--muted); max-width: 70ch; }
+.datos { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+.datos li { background: var(--chip); border-radius: 6px; padding: 4px 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.datos b { color: var(--navy); }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.descarga { text-decoration: none; display: inline-block;
+  font: inherit; font-weight: 700; font-size: 15px; border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer;
+  background: var(--navy); color: var(--bg);
+}
+.descarga:focus-visible, .lamina button:focus-visible, .cerrar:focus-visible { outline: 3px solid var(--rule); outline-offset: 2px; }
+.estado { font-size: 14px; color: var(--muted); }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.lamina { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; min-width: 0; }
+.lamina button { all: unset; cursor: zoom-in; display: block; }
+.lamina img { display: block; width: 100%; height: auto; aspect-ratio: 17 / 11; object-fit: cover; background: #fff; border-bottom: 1px solid var(--line); }
+.pie { padding: 12px 14px 14px; display: grid; gap: 4px; }
+.num { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
+.pie h2 { margin: 0; font-size: 19px; line-height: 1.2; }
+.pie p { margin: 0; font-size: 14px; color: var(--muted); }
+.esc { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink); }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+.visor { position: fixed; inset: 0; z-index: 20; background: rgba(8, 12, 20, .92); display: grid; grid-template-rows: auto 1fr;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.visor .barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; color: #e6ebf3; }
+.visor .barra span { font-weight: 700; }
+.cerrar { font: inherit; font-weight: 700; background: #f2b705; color: #1a2233; border: 0; border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+.lienzo { overflow: auto; padding: 0 12px 16px; }
+.lienzo img { display: block; width: 100%; max-width: 100%; margin: 0 auto; background: #fff; cursor: zoom-in; }
+.lienzo.zoom img { width: 220%; max-width: none; cursor: zoom-out; }
+@media (prefers-reduced-motion: no-preference) { .lamina { transition: transform .15s ease; } .lamina:hover { transform: translateY(-2px); } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">MAT2001 · PBL 3 Ciudad · Entrega final</div>
+    <h1>Planos del Parque Riemann</h1>
+    <p class="sub">Equipo Arquitectos integrales · Key Institute, sección 3. Distrito tipo parque entre f(x) = 25 − x²/81 y g(x) = x²/81 − 25, con tanque elevado como sólido de revolución. Toca una lámina para verla en grande.</p>
+    <ul class="datos">
+      <li>Área <b>3,000 m²</b></li>
+      <li>Terreno <b>90 × 50 m</b></li>
+      <li>Escala <b>1:150</b></li>
+      <li>Tanque <b>53.472π ≈ 167.99 m³</b></li>
+      <li>Agua útil <b>141π/4 ≈ 110.74 m³</b></li>
+    </ul>
+    <div class="acciones">
+      <a class="descarga" href="Planos_Parque_Riemann.pdf" download>Descargar PDF de los planos</a>
+      <a class="estado" href="Planos_Parque_Riemann.pdf" target="_blank" rel="noopener">o abrirlo en el navegador</a>
+    </div>
+  </header>
+
+  <main class="rejilla" id="rejilla"></main>
+
+  <footer>Planos exactos generados con código en Python a partir de las funciones del proyecto; render en Three.js. Herramienta de IA: Claude (Anthropic). Láminas en formato tabloide.</footer>
+</div>
+
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-labelledby="visor-titulo">
+  <div class="barra"><span id="visor-titulo"></span><button class="cerrar" id="cerrar" type="button">Cerrar</button></div>
+  <div class="lienzo" id="lienzo"><img id="visor-img" alt=""></div>
+</div>
+
+<script>
+const LAMINAS = [
+  { id: "l1", num: "Lámina 1", titulo: "Plano de planta", desc: "Terreno exacto entre f(x) y g(x), sendero y elementos urbanos según la maqueta.", esc: "Escala 1:300" },
+  { id: "l2", num: "Lámina 2", titulo: "Plano del sólido", desc: "Tanque elevado: perfil h(x), vista de frente, corte A–A, volumen y nivel de agua.", esc: "Escala 1:100" },
+  { id: "l2b", num: "Lámina 2B", titulo: "Sólidos complementarios", desc: "Módulo de baño b(x) y fuente «Ojo de Agua» de 3 niveles con sus volúmenes.", esc: "Escala 1:40" },
+  { id: "l3", num: "Lámina 3", titulo: "Plano de ubicación", desc: "Conexión con la ciudad: vías, accesos, distritos vecinos y flujos de personas y agua.", esc: "Escalas 1:1000 y 1:600" },
+  { id: "l4", num: "Lámina 4", titulo: "Render del distrito", desc: "Vista aérea y peatonal del parque terminado, junto a la foto de la maqueta.", esc: "Sin escala" }
+];
+const rejilla = document.getElementById("rejilla");
+const visor = document.getElementById("visor"), lienzo = document.getElementById("lienzo");
+const vImg = document.getElementById("visor-img"), vTit = document.getElementById("visor-titulo");
+let ultimoFoco = null;
+
+for (const l of LAMINAS) {
+  const art = document.createElement("article"); art.className = "lamina";
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Ver " + l.num + " en grande");
+  const img = document.createElement("img"); img.src = "laminas/" + l.id + "_m.jpg"; img.alt = l.num + ": " + l.titulo; img.loading = "lazy";
+  b.appendChild(img);
+  b.addEventListener("click", () => abrir(l, b));
+  const pie = document.createElement("div"); pie.className = "pie";
+  pie.innerHTML = '<span class="num"></span><h2></h2><p></p><span class="esc"></span>';
+  pie.querySelector(".num").textContent = l.num;
+  pie.querySelector("h2").textContent = l.titulo;
+  pie.querySelector("p").textContent = l.desc;
+  pie.querySelector(".esc").textContent = l.esc;
+  art.append(b, pie); rejilla.appendChild(art);
+}
+
+function abrir(l, origen) {
+  ultimoFoco = origen;
+  vImg.src = "laminas/" + l.id + ".jpg"; vImg.alt = l.num + ": " + l.titulo;
+  vTit.textContent = l.num + " · " + l.titulo;
+  lienzo.classList.remove("zoom"); visor.hidden = false;
+  document.getElementById("cerrar").focus();
+}
+function cerrar() { visor.hidden = true; vImg.removeAttribute("src"); if (ultimoFoco) ultimoFoco.focus(); }
+document.getElementById("cerrar").addEventListener("click", cerrar);
+vImg.addEventListener("click", () => lienzo.classList.toggle("zoom"));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !visor.hidden) cerrar(); });
+
+</script>
+</body>
+</html>
