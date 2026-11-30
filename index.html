@@ -56,7 +56,7 @@ h1 { margin: 0; font-size: clamp(30px, 5vw, 44px); line-height: 1.05; color: var
 .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
 .lamina { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; min-width: 0; }
 .lamina button { all: unset; cursor: zoom-in; display: block; }
-.lamina img { display: block; width: 100%; height: auto; aspect-ratio: 17 / 11; object-fit: cover; background: #fff; border-bottom: 1px solid var(--line); }
+.lamina img { display: block; width: 100%; height: auto; aspect-ratio: 11 / 8.5; object-fit: cover; background: #fff; border-bottom: 1px solid var(--line); }
 .pie { padding: 12px 14px 14px; display: grid; gap: 4px; }
 .num { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
 .pie h2 { margin: 0; font-size: 19px; line-height: 1.2; }
@@ -84,7 +84,7 @@ footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line)
     <ul class="datos">
       <li>Área <b>3,000 m²</b></li>
       <li>Terreno <b>90 × 50 m</b></li>
-      <li>Escala <b>1:150</b></li>
+      <li>Maqueta <b>1:150</b></li>
       <li>Tanque <b>53.472π ≈ 167.99 m³</b></li>
       <li>Agua útil <b>141π/4 ≈ 110.74 m³</b></li>
     </ul>
@@ -96,7 +96,7 @@ footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line)
 
   <main class="rejilla" id="rejilla"></main>
 
-  <footer>Planos exactos generados con código en Python a partir de las funciones del proyecto; render en Three.js. Herramienta de IA: Claude (Anthropic). Láminas en formato tabloide.</footer>
+  <footer>Planos exactos generados con código en Python a partir de las funciones del proyecto; render en Three.js. Herramienta de IA: Claude (Anthropic). Láminas en tamaño carta.</footer>
 </div>
 
 <div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-labelledby="visor-titulo">
@@ -106,10 +106,12 @@ footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line)
 
 <script>
 const LAMINAS = [
-  { id: "l1", num: "Lámina 1", titulo: "Plano de planta", desc: "Terreno exacto entre f(x) y g(x), sendero y elementos urbanos según la maqueta.", esc: "Escala 1:300" },
-  { id: "l2", num: "Lámina 2", titulo: "Plano del sólido", desc: "Tanque elevado: perfil h(x), vista de frente, corte A–A, volumen y nivel de agua.", esc: "Escala 1:100" },
-  { id: "l2b", num: "Lámina 2B", titulo: "Sólidos complementarios", desc: "Módulo de baño b(x) y fuente «Ojo de Agua» de 3 niveles con sus volúmenes.", esc: "Escala 1:40" },
-  { id: "l3", num: "Lámina 3", titulo: "Plano de ubicación", desc: "Conexión con la ciudad: vías, accesos, distritos vecinos y flujos de personas y agua.", esc: "Escalas 1:1000 y 1:600" },
+  { id: "l1", num: "Lámina 1", titulo: "Plano de planta", desc: "Terreno exacto entre f(x) y g(x), sendero y elementos urbanos según la maqueta.", esc: "Escala 1:400" },
+  { id: "l2-vistas", num: "Lámina 2 · hoja 1", titulo: "Plano del sólido: vistas", desc: "Tanque elevado: perfil h(x), vista de frente, corte A–A, volumen y capacidad.", esc: "Escala 1:150" },
+  { id: "l2-tablas", num: "Lámina 2 · hoja 2", titulo: "Plano del sólido: tablas", desc: "Volumen por el método de discos y diámetros del tanque en la maqueta.", esc: "Cálculos" },
+  { id: "l2b", num: "Lámina 2B", titulo: "Sólidos complementarios", desc: "Módulo de baño b(x) y fuente «Ojo de Agua» de 3 niveles con sus volúmenes.", esc: "Escala 1:150" },
+  { id: "l3-ubicacion", num: "Lámina 3 · hoja 1", titulo: "Ubicación en la ciudad", desc: "Vías, accesos y distritos vecinos alrededor del parque.", esc: "Esquema sin escala" },
+  { id: "l3-flujos", num: "Lámina 3 · hoja 2", titulo: "Flujos de personas y agua", desc: "Tuberías desde el tanque, riego y circulación por el sendero.", esc: "Esquema sin escala" },
   { id: "l4", num: "Lámina 4", titulo: "Render del distrito", desc: "Vista aérea y peatonal del parque terminado, junto a la foto de la maqueta.", esc: "Sin escala" }
 ];
 const rejilla = document.getElementById("rejilla");
